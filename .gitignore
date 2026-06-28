@@ -1,0 +1,26 @@
+# Android
+*.iml
+.gradle/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Local config — contains API keys, NEVER commit
+local.properties
+
+# IDE
+.idea/
+*.xml.bak
+
+# Keystore
+*.jks
+*.keystore
+
+# Presentation / docs (not part of the submission code)
+SERVD_Presentation.html
+SERVD_Presentation.pdf
+
+# Leftover template assets (not part of SERVD)
+app/src/main/res/drawable/baked_goods_*.jpg

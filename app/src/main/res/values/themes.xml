@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.Servd" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Splash screen: dark background + gold star icon, then hand off to main theme -->
+    <style name="Theme.Servd.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/servd_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/servd_dark</item>
+        <item name="postSplashScreenTheme">@style/Theme.Servd</item>
+    </style>
+
+</resources>

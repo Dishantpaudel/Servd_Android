@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "300101270840",
+    "project_id": "com-example-servd-e5c97",
+    "storage_bucket": "com-example-servd-e5c97.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:300101270840:android:de30b467396545488c95cd",
+        "android_client_info": {
+          "package_name": "com.example.servd"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBpLJXgFlBU8T6VjtUeATEdoO65uNoC27I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
