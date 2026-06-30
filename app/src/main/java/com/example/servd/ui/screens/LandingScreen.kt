@@ -1,7 +1,5 @@
 package com.example.servd.ui.screens
 
-import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -43,7 +41,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -137,10 +134,6 @@ private val AVATAR_GRADIENTS = listOf(
 // ══════════════════════════════════════════════════════════════════════════════
 @Composable
 fun LandingScreen(onEnter: () -> Unit) {
-    val activity = LocalActivity.current
-    // Hardware back on the entry screen → exit app
-    BackHandler { activity?.finish() }
-
     Box(modifier = Modifier.fillMaxSize().background(ServdDark)) {
         AuroraGlow()   // animated drifting blobs — fixed behind all content
         GoldGrid()     // subtle gold crosshatch
@@ -158,7 +151,7 @@ fun LandingScreen(onEnter: () -> Unit) {
             item { FeaturesSection() }
             item { LeaderboardPreviewSection() }
             item { TestimonialsSection() }
-            item { FinalCtaSection(onEnter = onEnter, onExit = { activity?.finish() }) }
+            item { FinalCtaSection(onEnter = onEnter) }
             item { Spacer(Modifier.height(32.dp)) }
         }
     }
@@ -711,7 +704,7 @@ private fun TestimonialCard(t: Testimonial, index: Int) {
 //  SECTION 7 — FINAL CTA + EXIT
 // ════════════════════════════════════════════════════════════════════════════════
 @Composable
-private fun FinalCtaSection(onEnter: () -> Unit, onExit: () -> Unit) {
+private fun FinalCtaSection(onEnter: () -> Unit) {
     val ctaBrush = Brush.linearGradient(listOf(Color.White, ServdGold, ServdGoldLight))
 
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
@@ -790,13 +783,5 @@ private fun FinalCtaSection(onEnter: () -> Unit, onExit: () -> Unit) {
             }
         }
 
-        Spacer(Modifier.height(20.dp))
-
-        // ── Android exit button ───────────────────────────────────────────────
-        // Visible control for users who want to close the app from the landing page.
-        // Hardware back button also exits (BackHandler at top of LandingScreen).
-        TextButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
-            Text("Exit App", color = ServdTextDim, fontSize = 13.sp)
-        }
     }
 }

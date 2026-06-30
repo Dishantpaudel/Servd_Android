@@ -15,6 +15,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -25,6 +27,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.servd.ui.ServdViewModelProvider
 import com.example.servd.ui.auth.AuthViewModel
+import com.example.servd.ui.profile.ProfileUiState
+import com.example.servd.ui.profile.ProfileViewModel
 import com.example.servd.ui.components.BrandCard
 import com.example.servd.ui.components.GoldOutlineButton
 import com.example.servd.ui.components.QrImage
@@ -40,13 +44,23 @@ import com.example.servd.ui.theme.ServdTextDim
 @Composable
 fun ProfileScreen(
     onSignOut: () -> Unit = {},
-    vm: AuthViewModel = viewModel(factory = ServdViewModelProvider.Factory)
+    vm: AuthViewModel = viewModel(factory = ServdViewModelProvider.Factory),
+    profileVm: ProfileViewModel = viewModel(factory = ServdViewModelProvider.Factory)
 ) {
     val email = vm.currentEmail ?: "Signed in"
     val handle = email.substringBefore("@").lowercase()
-    val displayName = handle.replaceFirstChar { it.uppercase() }
     val initial = email.firstOrNull()?.uppercase() ?: "?"
     val reviewUrl = "https://servd.app/u/$handle"
+
+    val profileState by profileVm.uiState.collectAsState()
+    val ranked = profileState as? ProfileUiState.Ranked
+
+    // Real leaderboard data when matched, otherwise a clean "new pro" fallback.
+    val displayName = ranked?.entry?.full_name?.takeIf { it.isNotBlank() }
+        ?: handle.replaceFirstChar { it.uppercase() }
+    val scoreText = ranked?.entry?.servd_score?.let { "%.1f".format(it) } ?: "—"
+    val ratingText = ranked?.entry?.avg_rating?.let { "%.2f".format(it) } ?: "—"
+    val rankText = ranked?.let { "#${it.rank}" } ?: "New"
 
     ServdScreen(scrollable = true) {
         ScreenHeader(label = "PROFILE", title = "Your reputation")
@@ -76,11 +90,20 @@ fun ProfileScreen(
             Spacer(Modifier.height(20.dp))
 
             Row(Modifier.fillMaxWidth()) {
-                StatCell("—", "SERVD SCORE", gold = true, modifier = Modifier.weight(1f))
+                StatCell(scoreText, "SERVD SCORE", gold = true, modifier = Modifier.weight(1f))
                 Box(Modifier.size(width = 1.dp, height = 44.dp).background(Color.White.copy(alpha = 0.06f)))
-                StatCell("—", "AVG RATING", modifier = Modifier.weight(1f))
+                StatCell(ratingText, "AVG RATING", modifier = Modifier.weight(1f))
                 Box(Modifier.size(width = 1.dp, height = 44.dp).background(Color.White.copy(alpha = 0.06f)))
-                StatCell("New", "STATUS", modifier = Modifier.weight(1f))
+                StatCell(rankText, "GLOBAL RANK", modifier = Modifier.weight(1f))
+            }
+
+            if (ranked == null) {
+                Spacer(Modifier.height(14.dp))
+                Text(
+                    "You're not ranked yet — collect verified reviews to appear on the leaderboard.",
+                    color = ServdTextDim,
+                    fontSize = 12.sp
+                )
             }
         }
 
